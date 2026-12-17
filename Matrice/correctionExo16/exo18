@@ -1,0 +1,70 @@
+<?php
+
+$temperatures = [];
+
+// 1 et 2. Création de la matrice (7 lignes x 4 colonnes) et saisie
+for ($i = 0; $i < 7; $i++) {
+    for ($j = 0; $j < 4; $j++) {
+        $saisie = readline("Ville " . ($i + 1) . " - Jour " . ($j + 1) . " : ");
+        $temperatures[$i][$j] = (int)$saisie;
+    }
+}
+
+// 3. Calculer la température moyenne de chaque ville
+echo "\n--- Moyenne par ville ---\n";
+for ($i = 0; $i < 7; $i++) {
+    $sommeVille = 0;
+    for ($j = 0; $j < 4; $j++) {
+        $sommeVille = $sommeVille + $temperatures[$i][$j];
+    }
+    $moyenneVille = $sommeVille / 4;
+    echo "Ville " . ($i + 1) . " : " . $moyenneVille . "\n";
+}
+
+// 4 et 5. Trouver la température maximale et la température minimale
+$tempMax = $temperatures[0][0];
+$tempMin = $temperatures[0][0];
+for ($i = 0; $i < 7; $i++) {
+    for ($j = 0; $j < 4; $j++) {
+        if ($temperatures[$i][$j] > $tempMax) {
+            $tempMax = $temperatures[$i][$j];
+        }
+        if ($temperatures[$i][$j] < $tempMin) {
+            $tempMin = $temperatures[$i][$j];
+        }
+    }
+}
+echo "\nTempérature maximale : " . $tempMax . "\n";
+echo "Température minimale : " . $tempMin . "\n";
+
+// 6. Identifier le jour le plus chaud en considérant la moyenne des villes
+$maxMoyenneJour = -999999;
+$numJourChaud = 1;
+for ($j = 0; $j < 4; $j++) {
+    $sommeJour = 0;
+    for ($i = 0; $i < 7; $i++) {
+        $sommeJour = $sommeJour + $temperatures[$i][$j];
+    }
+    $moyenneJour = $sommeJour / 7;
+    if ($moyenneJour > $maxMoyenneJour) {
+        $maxMoyenneJour = $moyenneJour;
+        $numJourChaud = $j + 1;
+    }
+}
+echo "\nJour le plus chaud : Jour " . $numJourChaud . " (moyenne " . $maxMoyenneJour . ")\n";
+
+// 7. Identifier la ville ayant la température moyenne la plus élevée
+$maxMoyenneVille = -999999;
+$numVilleChaude = 1;
+for ($i = 0; $i < 7; $i++) {
+    $sommeVille = 0;
+    for ($j = 0; $j < 4; $j++) {
+        $sommeVille = $sommeVille + $temperatures[$i][$j];
+    }
+    $moyenneVille = $sommeVille / 4;
+    if ($moyenneVille > $maxMoyenneVille) {
+        $maxMoyenneVille = $moyenneVille;
+        $numVilleChaude = $i + 1;
+    }
+}
+echo "Ville la plus chaude en moyenne : Ville " . $numVilleChaude . " (moyenne " . $maxMoyenneVille . ")\n";

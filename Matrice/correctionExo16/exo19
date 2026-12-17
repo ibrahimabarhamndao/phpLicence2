@@ -1,0 +1,147 @@
+<?php
+
+// Saisir un texte simple
+function saisirTexte($msg) {
+    echo $msg;
+    return trim(fgets(STDIN));
+}
+
+// Saisir un nombre simple
+function saisirNombre($msg) {
+    echo $msg;
+    return (float) trim(fgets(STDIN));
+}
+
+// Calculer la somme d'un tableau
+function calculerSomme($tab) {
+    $somme = 0;
+    for ($i = 0; $i < count($tab); $i++) {
+        $somme += $tab[$i];
+    }
+    return $somme;
+}
+
+// Calculer la moyenne d'un tableau
+function calculerMoyenne($tab) {
+    return calculerSomme($tab) / count($tab);
+}
+
+// Calculer les moyennes de tous les étudiants
+function calculerMoyennesEtudiants($notes, $n, $m) {
+    $moyennes = [];
+    for ($i = 0; $i < $n; $i++) {
+        $moyennes[$i] = calculerMoyenne($notes[$i]);
+    }
+    return $moyennes;
+}
+
+// Calculer les moyennes de toutes les matières
+function calculerMoyennesMatieres($notes, $n, $m) {
+    $moyennes = [];
+    for ($j = 0; $j < $m; $j++) {
+        $colNotes = [];
+        for ($i = 0; $i < $n; $i++) {
+            $colNotes[$i] = $notes[$i][$j];
+        }
+        $moyennes[$j] = calculerMoyenne($colNotes);
+    }
+    return $moyennes;
+}
+
+// Trouver l'index du plus grand nombre
+function plusGrandIndex($tab) {
+    $max = $tab[0];
+    $idx = 0;
+    for ($i = 1; $i < count($tab); $i++) {
+        if ($tab[$i] > $max) {
+            $max = $tab[$i];
+            $idx = $i;
+        }
+    }
+    return $idx;
+}
+
+// --- PROGRAMME PRINCIPAL ---
+
+// 1. N et M
+$n = (int) saisirNombre("Nombre d'étudiants : ");
+$m = (int) saisirNombre("Nombre de matières : ");
+
+// 2. Noms des étudiants
+$etudiants = [];
+for ($i = 0; $i < $n; $i++) {
+    $etudiants[$i] = saisirTexte("Étudiant " . ($i + 1) . " : ");
+}
+
+// 3. Noms des matières
+$matieres = [];
+for ($j = 0; $j < $m; $j++) {
+    $matieres[$j] = saisirTexte("Matière " . ($j + 1) . " : ");
+}
+
+// 4. Matrice des notes
+$notes = [];
+for ($i = 0; $i < $n; $i++) {
+    echo "\nNotes de " . $etudiants[$i] . " :\n";
+    for ($j = 0; $j < $m; $j++) {
+        $notes[$i][$j] = saisirNombre(" - " . $matieres[$j] . " : ");
+    }
+}
+
+// 5. Tableau général
+echo "\n--- TABLEAU DES NOTES ---\n";
+for ($i = 0; $i < $n; $i++) {
+    echo $etudiants[$i] . " : ";
+    for ($j = 0; $j < $m; $j++) {
+        echo $matieres[$j] . "=" . $notes[$i][$j] . " ";
+    }
+    echo "\n";
+}
+
+// 6. Moyenne de chaque étudiant
+$moyEtudiants = calculerMoyennesEtudiants($notes, $n, $m);
+echo "\n--- MOYENNES ÉTUDIANTS ---\n";
+for ($i = 0; $i < $n; $i++) {
+    $totalEtud = calculerSomme($notes[$i]);
+    echo $etudiants[$i] . " : Total = " . $totalEtud . " | Moyenne = " . $moyEtudiants[$i] . "\n";
+}
+
+// 7. Moyenne de chaque matière
+$moyMatieres = calculerMoyennesMatieres($notes, $n, $m);
+echo "\n--- MOYENNES MATIÈRES ---\n";
+for ($j = 0; $j < $m; $j++) {
+    echo $matieres[$j] . " : Moyenne = " . $moyMatieres[$j] . "\n";
+}
+
+// 8. Admis et non admis
+echo "\n--- ADMIS (>= 10) ---\n";
+for ($i = 0; $i < $n; $i++) {
+    if ($moyEtudiants[$i] >= 10) echo $etudiants[$i] . " (" . $moyEtudiants[$i] . ")\n";
+}
+
+echo "\n--- NON ADMIS (< 10) ---\n";
+for ($i = 0; $i < $n; $i++) {
+    if ($moyEtudiants[$i] < 10) echo $etudiants[$i] . " (" . $moyEtudiants[$i] . ")\n";
+}
+
+// 9. Meilleur étudiant
+$bestEtud = plusGrandIndex($moyEtudiants);
+echo "\nMeilleur étudiant : " . $etudiants[$bestEtud] . " (" . $moyEtudiants[$bestEtud] . ")\n";
+
+// 10. Meilleure matière
+$bestMat = plusGrandIndex($moyMatieres);
+echo "Meilleure matière : " . $matieres[$bestMat] . " (" . $moyMatieres[$bestMat] . ")\n";
+
+// 11. Recherche d'un étudiant
+$recherche = saisirTexte("\nRechercher un étudiant : ");
+for ($i = 0; $i < $n; $i++) {
+    if ($etudiants[$i] == $recherche) {
+        echo "Notes de " . $etudiants[$i] . " :\n";
+        for ($j = 0; $j < $m; $j++) {
+            echo " - " . $matieres[$j] . " : " . $notes[$i][$j] . "\n";
+        }
+        echo "Moyenne : " . $moyEtudiants[$i] . "\n";
+    }
+}
+
+?>
